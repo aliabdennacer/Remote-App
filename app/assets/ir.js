@@ -9,6 +9,7 @@ function levels(l){var o=[],i=0;while(i<l.length&&!l[i][0])i++;var cur=1,t=0;for
 function rep(p,period,n){var s=p.reduce(function(a,b){return a+b;},0),o=[];for(var i=0;i<n;i++){if(i)o.push(Math.max(period-s,5000));o=o.concat(p);}return o;}
 function encode(code){
   var k=code[0];
+  if(k==='w')return {f:0,p:code}; // a TV on Wi-Fi: "w|TV id|BUTTON"
   if(k==='r'){var a=code.slice(1).split(',').map(Number);return {f:a[0],p:a.slice(1)};}
   var q=code.slice(1).split('.'),A=parseInt(q[0],16),C=parseInt(q[1],16),b,p;
   switch(k){

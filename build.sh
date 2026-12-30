@@ -5,7 +5,7 @@ set -e; PW=${JIHAZ_KEY_PASS:-local-dev-key}; cd "$(dirname "$0")"
 J=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}; unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS
 rm -rf out; mkdir -p out/gen out/cls
 aapt package -f -m -J out/gen -M app/AndroidManifest.xml -S app/res -I "$J"
-javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath "$J" -d out/cls $(find app/java out/gen -name '*.java')
+javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath "$J" -d out/cls $(find app/java app/third_party out/gen -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output=out/classes.dex out/cls
 aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I "$J" -F out/u.apk
 (cd out && aapt add u.apk classes.dex >/dev/null); zipalign -f 4 out/u.apk out/a.apk

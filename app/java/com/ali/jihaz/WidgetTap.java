@@ -23,7 +23,7 @@ public class WidgetTap extends BroadcastReceiver {
                     int n = sp.getInt("n" + i, 0);
                     JSONObject x = s.optJSONObject(n % s.length());
                     sp.edit().putInt("n" + i, (n + 1) % s.length()).commit();
-                    Ir.send(app, x.optInt("f"), x.optString("p"));
+                    Send.go(app, x.optInt("f"), x.optString("p"));
                 } finally { r.finish(); }
             }
         }).start();

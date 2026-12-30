@@ -13,7 +13,7 @@ public class TimerReceiver extends BroadcastReceiver {
             @Override public void run() {
                 try {
                     String p = i.getStringExtra("p");
-                    if (p != null) Ir.send(app, i.getIntExtra("f", 38000), p);
+                    if (p != null) Send.go(app, i.getIntExtra("f", 38000), p);
                 } finally { r.finish(); }
             }
         }).start();

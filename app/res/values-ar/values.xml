@@ -1,1 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?><resources><string name="app">جهاز</string><string name="wempty">افتح جهاز لإضافة أزرار</string></resources>
+<?xml version="1.0" encoding="utf-8"?><resources><string name="app">جهاز</string><string name="scan">وجّه الكاميرا نحو رمز QR على الهاتف الآخر</string><string name="scanned">تم مسح %1$d من %2$d. ثبّت الهاتف.</string><string name="wempty">افتح جهاز لإضافة أزرار</string></resources>

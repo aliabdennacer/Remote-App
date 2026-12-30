@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="app">Jihaz</string><string name="wempty">Open Jihaz to add buttons</string>
+<resources><string name="app">Jihaz</string><string name="scan">Point the camera at the QR code on the other phone</string><string name="scanned">Got %1$d of %2$d. Hold still.</string><string name="wempty">Open Jihaz to add buttons</string>
 <color name="shell">#dcdde8</color><color name="ink">#231f3d</color><color name="iconbg">#231f3d</color>
 <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/shell</item><item name="android:statusBarColor">@color/shell</item></style></resources>

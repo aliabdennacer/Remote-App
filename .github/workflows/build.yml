@@ -19,22 +19,29 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Check every signal in the database
-        run: node tools/test_ir.js
+        run: node tools/test_ir.js && node tools/test_voice.js
       - name: Build from source
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aapt zipalign apksigner dalvik-exchange libandroid-23-java
           ./build.sh
+      - name: Test Wi-Fi control against simulated TVs
+        run: |
+          sudo apt-get install -y -qq libandroid-json-org-java
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q androidtvremote2 websockets cryptography pyopenssl
+          PATH=/tmp/v/bin:$PATH tools/tvtest/run.sh
       # The release uses dist/Jihaz.apk, signed with the private key, so updates install over older versions.
       - name: Publish the signed APK
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Jihaz 1.0.1
+          tag_name: v1.1
+          name: Jihaz 1.1
           files: dist/Jihaz.apk
           make_latest: true
           body: |
-            Download **Jihaz.apk** below on an Android 7 or newer phone with an infrared transmitter, then open it to install.
+            Download **Jihaz.apk** below on an Android 7 or newer phone, then open it to install.
 
-            The first release: remotes for hundreds of brands, full air conditioner control, scenes, timers, a home screen widget, and Arabic and English.
+            New in 1.1: control smart TVs over Wi-Fi, voice commands in Arabic and English, weekly schedules, child lock, and sharing remotes by QR code.
+
+            It installs over earlier versions and keeps your remotes. This version asks for internet access, which it uses only to reach TVs on your own Wi-Fi, and for the camera if you scan a shared remote.
