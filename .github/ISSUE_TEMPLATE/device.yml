@@ -1,0 +1,16 @@
+name: A device doesn't react
+description: Tell us which device didn't work so its code can be added
+title: "[Device] "
+labels: [device]
+body:
+  - type: input
+    attributes: {label: Device brand and model, placeholder: "Example: Super General split AC, SGS185"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Model printed on the original remote, description: Often inside the battery cover}
+  - type: input
+    attributes: {label: Your phone, placeholder: "Example: Xiaomi 11T, Android 14"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What happened, placeholder: "No code worked, or some buttons do the wrong thing"}
+    validations: {required: true}

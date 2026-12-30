@@ -1,0 +1,40 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check every signal in the database
+        run: node tools/test_ir.js
+      - name: Build from source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aapt zipalign apksigner dalvik-exchange libandroid-23-java
+          ./build.sh
+      # The release uses dist/Jihaz.apk, signed with the private key, so updates install over older versions.
+      - name: Publish the signed APK
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.1
+          name: Jihaz 1.0.1
+          files: dist/Jihaz.apk
+          make_latest: true
+          body: |
+            Download **Jihaz.apk** below on an Android 7 or newer phone with an infrared transmitter, then open it to install.
+
+            The first release: remotes for hundreds of brands, full air conditioner control, scenes, timers, a home screen widget, and Arabic and English.
